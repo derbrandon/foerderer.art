@@ -3,8 +3,9 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>foerderer.art</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Phänomenstation Teilhabe – Zugang, Kompetenz sowie Sichtbarkeit und Mitgestaltung.">
+  <title>Phänomenstation Teilhabe</title>
 
   <style>
     * {
@@ -17,132 +18,169 @@
       color: #111111;
       font-family: Arial, Helvetica, sans-serif;
       font-size: 20px;
-      line-height: 1.7;
-    }
-
-    main {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 48px 32px 80px;
-    }
-
-    h1 {
-      font-size: 2.2rem;
-      line-height: 1.2;
-    }
-
-    h2 {
-      font-size: 1.6rem;
-      margin-top: 56px;
-    }
-
-    h3 {
-      font-size: 1.2rem;
-      margin-top: 36px;
+      line-height: 1.65;
     }
 
     a {
-      color: #003f91;
+      color: #003f8c;
     }
 
     a:focus-visible,
     button:focus-visible,
     input:focus-visible {
       outline: 4px solid #005fcc;
-      outline-offset: 5px;
+      outline-offset: 4px;
     }
 
-    /* Passwortseite */
-
-    #login {
-      max-width: 560px;
-      margin: 100px auto;
-      padding: 32px;
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -5rem;
+      padding: 1rem;
+      background: white;
+      color: black;
+      border: 2px solid black;
     }
 
-    #login h1 {
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .page {
+      width: min(100% - 2.5rem, 860px);
+      margin: 0 auto;
+      padding: 3rem 0 5rem;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      margin: 0 0 2.5rem;
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
+    }
+
+    h2 {
+      margin: 3.5rem 0 1rem;
+      padding-bottom: .5rem;
+      border-bottom: 2px solid #555555;
       font-size: 2rem;
-      margin-bottom: 32px;
     }
 
-    label {
+    h3 {
+      margin: 2rem 0 .5rem;
+      font-size: 1.4rem;
+    }
+
+    p {
+      margin: 0 0 1.25rem;
+    }
+
+    .intro {
+      max-width: 70ch;
+      font-size: 1.15rem;
+    }
+
+    .dimensions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .dimension {
+      padding: 1.25rem 1.5rem;
+      border: 1px solid #555555;
+      border-left: 6px solid #111111;
+    }
+
+    .dimension h3 {
+      margin-top: 0;
+    }
+
+    .question-list {
+      padding-left: 1.5rem;
+      margin: 1rem 0 0;
+    }
+
+    .question-list li {
+      margin-bottom: .8rem;
+      padding-left: .25rem;
+    }
+
+    /* Passwortbereich */
+
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1.25rem;
+    }
+
+    .login {
+      width: min(100%, 440px);
+      padding: 2rem;
+      border: 2px solid #111111;
+    }
+
+    .login h1 {
+      margin: 0 0 .75rem;
+      font-size: 2rem;
+    }
+
+    .login label {
       display: block;
+      margin: 1.5rem 0 .5rem;
       font-weight: bold;
-      margin-bottom: 10px;
     }
 
-    input {
-      display: block;
+    .login input {
       width: 100%;
-      padding: 16px;
-      margin-bottom: 20px;
-      border: 2px solid #222222;
-      border-radius: 4px;
-      font-size: 20px;
-      background: #ffffff;
-      color: #111111;
+      min-height: 3.25rem;
+      padding: .7rem;
+      border: 2px solid #111111;
+      border-radius: 0;
+      font: inherit;
     }
 
-    button {
+    .login button {
       width: 100%;
-      padding: 16px;
+      min-height: 3.25rem;
+      margin-top: 1rem;
+      padding: .65rem 1rem;
+      border: 2px solid #111111;
       background: #111111;
       color: #ffffff;
-      border: 2px solid #111111;
-      border-radius: 4px;
-      font-size: 20px;
+      font: inherit;
       font-weight: bold;
       cursor: pointer;
     }
 
-    button:hover {
-      background: #333333;
-    }
-
-    #error {
-      color: #b00020;
+    .error {
+      margin-top: 1rem;
+      color: #a00000;
       font-weight: bold;
-      margin-top: 16px;
     }
 
     [hidden] {
       display: none !important;
     }
 
-    nav {
-      margin-bottom: 48px;
-      border-bottom: 2px solid #222222;
-      padding-bottom: 24px;
-    }
-
-    nav ul {
-      list-style: none;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 24px;
-    }
-
-    .questions {
-      padding-left: 32px;
-    }
-
-    .questions li {
-      margin-bottom: 20px;
-    }
-
-    @media (max-width: 600px) {
-      body {
-        font-size: 18px;
+    @media (min-width: 700px) {
+      .dimensions {
+        grid-template-columns: repeat(3, 1fr);
       }
 
-      main {
-        padding: 32px 20px;
+      .dimension {
+        padding: 1.25rem;
       }
+    }
 
-      #login {
-        margin: 40px auto;
-        padding: 24px 20px;
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
       }
     }
   </style>
@@ -152,171 +190,193 @@
 
   <!-- Passwortabfrage -->
 
-  <section id="login" aria-labelledby="login-title">
+  <section class="login-wrap" id="login-screen" aria-labelledby="login-title">
 
-    <h1 id="login-title">foerderer.art</h1>
+    <form class="login" id="login-form">
 
-    <p>Willkommen</p>
+      <h1 id="login-title">Phänomenstation Teilhabe</h1>
 
-    <p>Diese Website ist passwortgeschützt.</p>
+      <p>Bitte gib das Passwort ein, um die Website aufzurufen.</p>
 
-    <form id="login-form">
-      <label for="password">
-        Passwort eingeben
-      </label>
+      <label for="password">Passwort</label>
 
       <input
-        type="password"
         id="password"
         name="password"
+        type="password"
         autocomplete="current-password"
         required
       >
 
-      <button type="submit">
-        Website betreten
-      </button>
+      <button type="submit">Website öffnen</button>
 
-      <p id="error" role="alert" hidden>
-        Das Passwort ist leider falsch.
-        Bitte versuche es erneut.
+      <p class="error" id="login-error" role="alert" hidden>
+        Das Passwort ist leider nicht richtig. Bitte versuche es erneut.
       </p>
+
     </form>
 
   </section>
 
 
-  <!-- Eigentliche Website -->
+  <!-- Website-Inhalt -->
 
   <div id="website" hidden>
 
-    <a href="#inhalt">Direkt zum Inhalt springen</a>
+    <a class="skip-link" href="#main-content">
+      Zum Inhalt springen
+    </a>
 
-    <main id="inhalt">
+    <main class="page" id="main-content">
 
       <header>
-        <h1>Phänomenstation Teilhabe</h1>
+        <h1 tabindex="-1" id="page-title">
+          Phänomenstation Teilhabe
+        </h1>
       </header>
 
-      <nav aria-label="Inhaltsverzeichnis">
-        <ul>
-          <li><a href="#einleitung">Einleitung</a></li>
-          <li><a href="#zugang">Zugang</a></li>
-          <li><a href="#kompetenz">Kompetenz</a></li>
-          <li><a href="#mitgestaltung">Sichtbarkeit und Mitgestaltung</a></li>
-          <li><a href="#fragen">Fragen</a></li>
+
+      <!-- Einführung -->
+
+      <section aria-labelledby="einfuehrung">
+
+        <h2 id="einfuehrung">Einführung</h2>
+
+        <p class="intro">
+          Gesellschaftliche Teilhabe ist nicht nur eine Frage persönlicher
+          Fähigkeiten und Herkunft. Die Gestaltung von Medien, Technologien
+          und gesellschaftlichen Rahmenbedingungen spielt eine wichtige Rolle.
+          Welche Bedingungen müssen erfüllt werden, damit alle Menschen
+          teilhaben können?
+        </p>
+
+      </section>
+
+
+      <!-- Drei Dimensionen -->
+
+      <section aria-labelledby="dimensionen">
+
+        <h2 id="dimensionen">Drei Dimensionen der Teilhabe</h2>
+
+        <div class="dimensions">
+
+          <article class="dimension">
+            <h3>Zugang</h3>
+            <p>
+              Die technische, finanzielle und soziale Möglichkeit,
+              Informationen zu erreichen und Medien zu nutzen.
+            </p>
+          </article>
+
+          <article class="dimension">
+            <h3>Kompetenz</h3>
+            <p>
+              Die Fähigkeit, Medien kritisch nutzen und verstehen zu können.
+            </p>
+          </article>
+
+          <article class="dimension">
+            <h3>Sichtbarkeit &amp; Mitgestaltung</h3>
+            <p>
+              Die Präsenz der eigenen Lebensrealität in Medien und die Chance,
+              selbst Veränderungen in der Gesellschaft zu bewirken.
+            </p>
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- Zugang -->
+
+      <section aria-labelledby="zugang">
+
+        <h2 id="zugang">Zugang</h2>
+
+        <ul class="question-list">
+          <li>Besitzt du ein Smartphone?</li>
+          <li>Kannst du lesen und schreiben?</li>
+          <li>Kannst du dir ein Bezahl-Abo leisten?</li>
+          <li>Ist die Website barrierefrei?</li>
+          <li>Ist der Text in deiner Sprache verfügbar?</li>
+          <li>Hast du jederzeit Internetzugriff?</li>
         </ul>
-      </nav>
 
-      <section>
-        <h2>Willkommen</h2>
-
-        <p>
-          Willkommen auf der Phänomenstation Teilhabe.
-          Hier kann man interaktiv die Frage klären,
-          wie Teilhabe gelingt.
-        </p>
-
-        <p>
-          Dafür gibt es an der Station drei Folienfilter:
-          Blau, Grün und Rot. Diese zeigen auf ein drehbares
-          Polygon. Auf den verschiedenen Seiten des Polygons
-          stehen bunte Inhalte, die sich nur durch den
-          jeweiligen Filter erkennen lassen.
-        </p>
       </section>
 
-      <section id="einleitung">
-        <h2>Einleitung</h2>
 
-        <p>
-          Lorem ipsum sapientem ne neque dolor erat,
-          eros solet invidunt duo Quisque aliquid leo.
-          Pretium patrioque sociis eu nihil Cum enim ad,
-          ipsum alii vidisse justo id. Option porttitor
-          diam voluptua. Cu Eam augue dolor dolores quis,
-          Nam aliquando elitr Etiam consetetur.
-          Fringilla lucilius mel adipiscing rebum.
-          Sit nulla Integer ad volumus, dicta scriptorem
-          viderer lobortis est Utinam, enim commune
-          corrumpit Aenean erat tellus. Metus sed amet
-          dolore justo, gubergren sed.
-        </p>
+      <!-- Kompetenz -->
+
+      <section aria-labelledby="kompetenz">
+
+        <h2 id="kompetenz">Kompetenz</h2>
+
+        <ul class="question-list">
+          <li>Erkennst du Fake News?</li>
+          <li>Kennst du seriöse Nachrichtenquellen?</li>
+          <li>Hast du die Möglichkeit, dich weiterzubilden?</li>
+          <li>Wie sicher ist dein Umgang mit KI?</li>
+        </ul>
+
       </section>
 
-      <section id="zugang">
-        <h2>Zugang</h2>
 
-        <p>
-          Fringilla lucilius mel adipiscing rebum.
-          Sit nulla Integer ad volumus, dicta scriptorem
-          viderer lobortis est Utinam, enim commune
-          corrumpit Aenean erat tellus. Metus sed amet
-          dolore justo, gubergren sed.
-        </p>
-      </section>
+      <!-- Sichtbarkeit und Mitgestaltung -->
 
-      <section id="kompetenz">
-        <h2>Kompetenz</h2>
+      <section aria-labelledby="sichtbarkeit">
 
-        <p>
-          Fringilla lucilius mel adipiscing rebum.
-          Sit nulla Integer ad volumus, dicta scriptorem
-          viderer lobortis est Utinam, enim commune
-          corrumpit Aenean erat tellus. Metus sed amet
-          dolore justo, gubergren sed.
-        </p>
-      </section>
+        <h2 id="sichtbarkeit">Sichtbarkeit &amp; Mitgestaltung</h2>
 
-      <section id="mitgestaltung">
-        <h2>Sichtbarkeit und Mitgestaltung</h2>
+        <ul class="question-list">
+          <li>Wen erreichen deine Posts, Petitionen oder Leserbriefe?</li>
+          <li>Wer spricht in den Medien über deine Lebensrealität?</li>
+          <li>Zeigen Medien Diversität?</li>
+          <li>Bilden Medien verschiedene Interessen ab?</li>
+          <li>Hast du das Gefühl, etwas bewegen zu können?</li>
+        </ul>
 
-        <p>
-          Fringilla lucilius mel adipiscing rebum.
-          Sit nulla Integer ad volumus, dicta scriptorem
-          viderer lobortis est Utinam, enim commune
-          corrumpit Aenean erat tellus. Metus sed amet
-          dolore justo, gubergren sed.
-        </p>
-      </section>
-
-      <section id="fragen">
-        <h2>Fragen zum Nachdenken über Teilhabe</h2>
-
-        <ol class="questions">
-          <li>Frage 1</li>
-          <li>Frage 2</li>
-          <li>Frage 3</li>
-          <li>Frage 4</li>
-          <li>Frage 5</li>
-        </ol>
       </section>
 
     </main>
+
   </div>
 
 
-  <script>
-    const form = document.getElementById("login-form");
-    const passwordInput = document.getElementById("password");
-    const login = document.getElementById("login");
-    const website = document.getElementById("website");
-    const error = document.getElementById("error");
+  <!-- Passwortfunktion -->
 
-    form.addEventListener("submit", function(event) {
+  <script>
+
+    const correctPassword = "mfk2026";
+
+    const loginForm = document.getElementById("login-form");
+    const passwordInput = document.getElementById("password");
+    const loginError = document.getElementById("login-error");
+    const loginScreen = document.getElementById("login-screen");
+    const website = document.getElementById("website");
+
+    loginForm.addEventListener("submit", function(event) {
+
       event.preventDefault();
 
-      if (passwordInput.value === "mfk2026") {
-        login.hidden = true;
+      if (passwordInput.value === correctPassword) {
+
+        loginScreen.hidden = true;
         website.hidden = false;
-        document.title = "Phänomenstation Teilhabe";
-        document.querySelector("#website h1").focus();
+
+        document.getElementById("page-title").focus();
+
       } else {
-        error.hidden = false;
+
+        loginError.hidden = false;
         passwordInput.value = "";
         passwordInput.focus();
+
       }
+
     });
+
   </script>
 
 </body>
